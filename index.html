@@ -6061,7 +6061,7 @@ window.render=function(){var out=_rr.apply(this,arguments);try{postFix()}catch(e
     }catch(e){ return BIZ.service }
   }
   window.__leadSchemaOf=schemaOf;
-  window.__curStatuses=function(){ try{ var c=window.__crm||{}; if(c.statuses&&c.statuses.length) return c.statuses }catch(e){} try{ var x=schemaOf(); if(x&&x.statuses&&x.statuses.length) return x.statuses }catch(e){} return null };
+  window.__curStatuses=function(){ try{ if(window.__funnel&&window.__funnel.length) return window.__funnel.map(function(s){return s.label_ar}) }catch(e){} try{ var c=window.__crm||{}; if(c.statuses&&c.statuses.length) return c.statuses }catch(e){} try{ var x=schemaOf(); if(x&&x.statuses&&x.statuses.length) return x.statuses }catch(e){} return null };
 
   /* ---- فانل العميل: مصدر الحقيقة للمراحل ومرحلة الفلوس ---- */
   window.__funnel=null;
@@ -6085,6 +6085,8 @@ window.render=function(){var out=_rr.apply(this,arguments);try{postFix()}catch(e
     if(k) return k==='won_sale';
     try{ return (typeof SALE_ST!=='undefined')&&SALE_ST.indexOf(v)>-1 }catch(e){ return false }
   };
+  try{ window.__funnelLoad().then(function(r){ if(r&&r.length&&typeof window.render==='function'){ try{ window.render() }catch(e){} } }) }catch(e){}
+
   /* ---- demo store: persists in the browser only, never touches real data ---- */
   var DKEY='as_demo_store_v1';
   function dload(){ try{return JSON.parse(localStorage.getItem(DKEY)||'{}')||{}}catch(e){return {}} }
